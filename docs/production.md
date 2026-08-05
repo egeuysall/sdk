@@ -27,6 +27,13 @@ is available. First verify the package set without publishing:
 pnpm release:check
 ```
 
+Publish from the workspace with the release script; do not run `pnpm publish`
+at the repository root, because the root is only a private workspace manifest:
+
+```bash
+pnpm release:publish
+```
+
 Configure the trusted publisher for each `@navo/*` package in npm with:
 
 - provider: GitHub Actions

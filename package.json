@@ -1,5 +1,5 @@
 {
-  "name": "navo",
+  "name": "navo-workspace",
   "private": false,
   "type": "module",
   "version": "0.1.0",
@@ -17,6 +17,7 @@
     "benchmark:general": "pnpm --filter navo-example-benchmark general",
     "release:check": "node scripts/publish-packages.mjs --dry-run",
     "release:publish": "node scripts/publish-packages.mjs",
+    "prepublishOnly": "node -e \"throw new Error('Workspace root is not publishable; run pnpm release:publish')\"",
     "convex:dev": "pnpm exec convex dev",
     "convex:deploy": "pnpm exec convex deploy",
     "convex:codegen": "pnpm exec convex codegen",
