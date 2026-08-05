@@ -1,5 +1,5 @@
 {
-  "name": "navo-telemetry",
+  "name": "@navo/telemetry",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,7 +20,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo-protocol": "workspace:*",
+    "@navo/protocol": "workspace:*",
     "@opentelemetry/api": "^1.9.1"
   }
 }

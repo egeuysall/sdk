@@ -11,10 +11,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo-cache": "workspace:*",
-    "navo": "workspace:*",
-    "navo-mcp": "workspace:*",
-    "navo-provider-vercel": "workspace:*",
-    "navo-telemetry": "workspace:*"
+    "@navo/cache": "workspace:*",
+    "@navo/navo": "workspace:*",
+    "@navo/mcp": "workspace:*",
+    "@navo/provider-vercel": "workspace:*",
+    "@navo/telemetry": "workspace:*"
   }
 }

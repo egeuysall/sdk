@@ -1,17 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
-import { Ajv } from "ajv";
-import { Ajv2020 } from "ajv/dist/2020.js";
 import {
   type CacheAdapter,
   type CacheEntry,
   FileCacheAdapter,
   MemoryCacheAdapter,
   SqliteCacheAdapter,
-} from "navo-cache";
-import { type ContextCompiler, DeterministicContextCompiler, estimateTokens } from "navo-context";
-import type { JsonSchema } from "navo-protocol";
-import { createScheduler, type DependencyScheduler, type ToolPlanNode } from "navo-scheduler";
-import { createTelemetry, Telemetry } from "navo-telemetry";
+} from "@navo/cache";
+import { type ContextCompiler, DeterministicContextCompiler, estimateTokens } from "@navo/context";
+import type { JsonSchema } from "@navo/protocol";
+import { createScheduler, type DependencyScheduler, type ToolPlanNode } from "@navo/scheduler";
+import { createTelemetry, Telemetry } from "@navo/telemetry";
+import { Ajv } from "ajv";
+import { Ajv2020 } from "ajv/dist/2020.js";
 import { createToolRegistry, type InMemoryToolRegistry } from "./discovery.js";
 import { inferToolDependencies, resolveToolCallArguments } from "./planner.js";
 import { type CompiledToolResult, MemoryResultCompiler, type ResultCompiler } from "./result.js";

@@ -1,11 +1,11 @@
-import type { CacheAdapter, CachePolicy } from "navo-cache";
-import type { ContextCompileInput, ContextCompiler, ContextItem } from "navo-context";
-import type { JsonSchema } from "navo-protocol";
-import type { DependencyScheduler } from "navo-scheduler";
-import type { Telemetry, TelemetryExporter } from "navo-telemetry";
+import type { CacheAdapter, CachePolicy } from "@navo/cache";
+import type { ContextCompileInput, ContextCompiler, ContextItem } from "@navo/context";
+import type { JsonSchema } from "@navo/protocol";
+import type { DependencyScheduler } from "@navo/scheduler";
+import type { Telemetry, TelemetryExporter } from "@navo/telemetry";
 
-export type { CachePolicy } from "navo-cache";
-export type { JsonSchema } from "navo-protocol";
+export type { CachePolicy } from "@navo/cache";
+export type { JsonSchema } from "@navo/protocol";
 
 export type SideEffect = "none" | "read" | "write" | "irreversible";
 

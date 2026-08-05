@@ -11,7 +11,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo-protocol": "workspace:*",
-    "navo-telemetry": "workspace:*"
+    "@navo/protocol": "workspace:*",
+    "@navo/telemetry": "workspace:*"
   }
 }

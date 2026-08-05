@@ -1,5 +1,5 @@
 {
-  "name": "navo-gateway",
+  "name": "@navo/gateway",
   "version": "0.1.0",
   "description": "Authenticated MCP gateway for Navo",
   "license": "Apache-2.0",
@@ -25,7 +25,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo": "workspace:*",
-    "navo-mcp": "workspace:*"
+    "@navo/navo": "workspace:*",
+    "@navo/mcp": "workspace:*"
   }
 }

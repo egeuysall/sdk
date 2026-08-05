@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { createMCPGateway, createMcpHttpHandler, McpGateway } from "navo-mcp";
+import { createMCPGateway, createMcpHttpHandler, McpGateway } from "@navo/mcp";
 import { describe, expect, it } from "vitest";
 
 describe("MCP aggregation", () => {

@@ -11,7 +11,7 @@ importers:
 
   .:
     dependencies:
-      navo-protocol:
+      '@navo/protocol':
         specifier: workspace:*
         version: link:packages/protocol
       zod:
@@ -45,7 +45,7 @@ importers:
 
   apps/dashboard:
     dependencies:
-      navo-protocol:
+      '@navo/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
       next:
@@ -69,60 +69,60 @@ importers:
 
   apps/example-agent:
     dependencies:
-      navo:
-        specifier: workspace:*
-        version: link:../../packages/core
-      navo-cache:
+      '@navo/cache':
         specifier: workspace:*
         version: link:../../packages/cache
-      navo-mcp:
+      '@navo/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
-      navo-provider-vercel:
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@navo/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
-      navo-telemetry:
+      '@navo/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
 
   examples/benchmark:
     dependencies:
-      navo:
-        specifier: workspace:*
-        version: link:../../packages/core
-      navo-benchmark:
+      '@navo/benchmark':
         specifier: workspace:*
         version: link:../../packages/benchmark
-      navo-provider-vercel:
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@navo/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/investigation-agent:
     dependencies:
-      navo:
+      '@navo/navo':
         specifier: workspace:*
         version: link:../../packages/core
-      navo-provider-vercel:
+      '@navo/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/research-agent:
     dependencies:
-      navo:
+      '@navo/navo':
         specifier: workspace:*
         version: link:../../packages/core
-      navo-provider-vercel:
+      '@navo/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   packages/adapter-vercel-ai:
     dependencies:
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../core
       ai:
         specifier: ^7.0.51
         version: 7.0.51(zod@4.4.3)
-      navo:
-        specifier: workspace:*
-        version: link:../core
 
   packages/benchmark: {}
 
@@ -130,13 +130,13 @@ importers:
 
   packages/cli:
     dependencies:
-      navo:
-        specifier: workspace:*
-        version: link:../core
-      navo-gateway:
+      '@navo/gateway':
         specifier: workspace:*
         version: link:../../services/gateway
-      navo-protocol:
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../core
+      '@navo/protocol':
         specifier: workspace:*
         version: link:../protocol
 
@@ -144,34 +144,34 @@ importers:
 
   packages/core:
     dependencies:
+      '@navo/cache':
+        specifier: workspace:*
+        version: link:../cache
+      '@navo/context':
+        specifier: workspace:*
+        version: link:../context
+      '@navo/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      '@navo/scheduler':
+        specifier: workspace:*
+        version: link:../scheduler
+      '@navo/telemetry':
+        specifier: workspace:*
+        version: link:../telemetry
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
-      navo-cache:
-        specifier: workspace:*
-        version: link:../cache
-      navo-context:
-        specifier: workspace:*
-        version: link:../context
-      navo-protocol:
-        specifier: workspace:*
-        version: link:../protocol
-      navo-scheduler:
-        specifier: workspace:*
-        version: link:../scheduler
-      navo-telemetry:
-        specifier: workspace:*
-        version: link:../telemetry
 
   packages/mcp:
     dependencies:
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.0
         version: 1.30.0(zod@4.4.3)
-      navo:
+      '@navo/navo':
         specifier: workspace:*
         version: link:../core
-      navo-telemetry:
+      '@navo/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       zod:
@@ -189,13 +189,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.115.0
         version: 0.115.0(zod@4.4.3)
-      navo:
+      '@navo/navo':
         specifier: workspace:*
         version: link:../core
 
   packages/provider-openai:
     dependencies:
-      navo:
+      '@navo/navo':
         specifier: workspace:*
         version: link:../core
       openai:
@@ -210,42 +210,42 @@ importers:
       '@ai-sdk/openai':
         specifier: ^4.0.29
         version: 4.0.29(zod@4.4.3)
+      '@navo/adapter-vercel-ai':
+        specifier: workspace:*
+        version: link:../adapter-vercel-ai
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../core
       ai:
         specifier: ^7.0.51
         version: 7.0.51(zod@4.4.3)
-      navo:
-        specifier: workspace:*
-        version: link:../core
-      navo-adapter-vercel-ai:
-        specifier: workspace:*
-        version: link:../adapter-vercel-ai
 
   packages/scheduler: {}
 
   packages/telemetry:
     dependencies:
+      '@navo/protocol':
+        specifier: workspace:*
+        version: link:../protocol
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.9.1
-      navo-protocol:
-        specifier: workspace:*
-        version: link:../protocol
 
   services/gateway:
     dependencies:
-      navo:
-        specifier: workspace:*
-        version: link:../../packages/core
-      navo-mcp:
+      '@navo/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
+      '@navo/navo':
+        specifier: workspace:*
+        version: link:../../packages/core
 
   services/trace-ingestion:
     dependencies:
-      navo-protocol:
+      '@navo/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      navo-telemetry:
+      '@navo/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
 

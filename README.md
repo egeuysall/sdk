@@ -32,7 +32,7 @@ The examples then use `createVercelProvider({ gateway: true })`. Direct
 `createOpenAIProvider` and `createAnthropicProvider` adapters remain available.
 
 The local CLI is available with `node packages/cli/bin/navo.js help`. Start the
-loopback gateway with `pnpm --filter navo-gateway start`.
+loopback gateway with `pnpm --filter @navo/gateway start`.
 `pnpm benchmark` runs a control-vs-treatment production-incident benchmark and
 prints p95 latency, success rate, cost, and percentage deltas. Both groups use
 the same model-driven task and provider settings. The task asks GPT-5 to
@@ -84,7 +84,7 @@ ceiling; they do not change the model or claim provider-side speed.
 ## SDK
 
 ```ts
-import { createMockProvider, createRuntime } from "navo";
+import { createMockProvider, createRuntime } from "@navo/navo";
 
 const runtime = createRuntime({
   provider: createMockProvider(async () => ({ text: "done", toolCalls: [] })),
@@ -96,7 +96,7 @@ const result = await runtime.run({ task: "Summarize the state" });
 console.log(result.output, result.metrics);
 ```
 
-The stable event schema lives in `navo-protocol`. Events can
+The stable event schema lives in `@navo/protocol`. Events can
 be sent to memory, JSONL, OpenTelemetry-compatible exporters, or a managed
 ingestion service. Telemetry strings are redacted by default; enable
 `captureContent` only in a trusted environment. The local gateway exposes the

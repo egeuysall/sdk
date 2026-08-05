@@ -14,8 +14,8 @@ import {
   type ToolContext,
   type ToolSummary,
   validateToolInput,
-} from "navo";
-import type { Telemetry } from "navo-telemetry";
+} from "@navo/navo";
+import type { Telemetry } from "@navo/telemetry";
 import { z } from "zod";
 
 export interface McpServerConfigBase {

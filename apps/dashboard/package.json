@@ -11,7 +11,7 @@
     "clean": "rm -rf .next"
   },
   "dependencies": {
-    "navo-protocol": "workspace:*",
+    "@navo/protocol": "workspace:*",
     "next": "^16.3.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

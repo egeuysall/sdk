@@ -36,7 +36,7 @@
     "convex": "^1.43.0"
   },
   "dependencies": {
-    "navo-protocol": "workspace:*",
+    "@navo/protocol": "workspace:*",
     "zod": "^4.4.3"
   }
 }

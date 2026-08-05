@@ -1,5 +1,5 @@
 {
-  "name": "navo",
+  "name": "@navo/navo",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,11 +20,11 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo-cache": "workspace:*",
-    "navo-context": "workspace:*",
-    "navo-protocol": "workspace:*",
-    "navo-scheduler": "workspace:*",
-    "navo-telemetry": "workspace:*",
+    "@navo/cache": "workspace:*",
+    "@navo/context": "workspace:*",
+    "@navo/protocol": "workspace:*",
+    "@navo/scheduler": "workspace:*",
+    "@navo/telemetry": "workspace:*",
     "ajv": "^8.20.0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "navo-cli",
+  "name": "@navo/cli",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -24,8 +24,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo": "workspace:*",
-    "navo-protocol": "workspace:*",
-    "navo-gateway": "workspace:*"
+    "@navo/navo": "workspace:*",
+    "@navo/protocol": "workspace:*",
+    "@navo/gateway": "workspace:*"
   }
 }

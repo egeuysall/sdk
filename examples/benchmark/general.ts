@@ -1,7 +1,12 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createMockProvider, createRuntime, type RuntimeMetrics, type RuntimeTool } from "navo";
-import { type BenchmarkResult, type BenchmarkRun, runBenchmark } from "navo-benchmark";
+import { type BenchmarkResult, type BenchmarkRun, runBenchmark } from "@navo/benchmark";
+import {
+  createMockProvider,
+  createRuntime,
+  type RuntimeMetrics,
+  type RuntimeTool,
+} from "@navo/navo";
 
 type WorkloadKind = "independent" | "chain" | "write-barrier";
 

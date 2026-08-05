@@ -1,5 +1,5 @@
 {
-  "name": "navo-provider-anthropic",
+  "name": "@navo/provider-anthropic",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,7 +20,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo": "workspace:*",
+    "@navo/navo": "workspace:*",
     "@anthropic-ai/sdk": "^0.115.0"
   }
 }

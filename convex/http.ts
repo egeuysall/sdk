@@ -1,5 +1,5 @@
+import { parseRuntimeEvent } from "@navo/protocol";
 import { httpRouter } from "convex/server";
-import { parseRuntimeEvent } from "navo-protocol";
 import { internal } from "./_generated/api";
 import { httpAction } from "./_generated/server";
 

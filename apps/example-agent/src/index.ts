@@ -1,7 +1,12 @@
-import { createMockProvider, createRuntime, type ProviderRequest, type RuntimeTool } from "navo";
-import { MemoryCacheAdapter } from "navo-cache";
-import { createVercelProvider } from "navo-provider-vercel";
-import { MemoryTelemetryExporter, Telemetry } from "navo-telemetry";
+import { MemoryCacheAdapter } from "@navo/cache";
+import {
+  createMockProvider,
+  createRuntime,
+  type ProviderRequest,
+  type RuntimeTool,
+} from "@navo/navo";
+import { createVercelProvider } from "@navo/provider-vercel";
+import { MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
 
 const issueTool: RuntimeTool<{ issueId: string }, unknown> = {
   id: "github/get_issue",

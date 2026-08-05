@@ -1,5 +1,5 @@
 {
-  "name": "navo-mcp",
+  "name": "@navo/mcp",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,8 +20,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "navo": "workspace:*",
-    "navo-telemetry": "workspace:*",
+    "@navo/navo": "workspace:*",
+    "@navo/telemetry": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^4.0.0"
   }

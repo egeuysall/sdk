@@ -1,13 +1,18 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createMockProvider, createRuntime, type RuntimeMetrics, type RuntimeTool } from "navo";
 import {
   type BenchmarkRun,
   renderBenchmarkCharts,
   renderToolSchedulingChart,
   runBenchmark,
-} from "navo-benchmark";
-import { createVercelProvider } from "navo-provider-vercel";
+} from "@navo/benchmark";
+import {
+  createMockProvider,
+  createRuntime,
+  type RuntimeMetrics,
+  type RuntimeTool,
+} from "@navo/navo";
+import { createVercelProvider } from "@navo/provider-vercel";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const gatewayApiKey = process.env.AI_GATEWAY_API_KEY;

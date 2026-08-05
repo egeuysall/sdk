@@ -1,3 +1,5 @@
+import { MemoryCacheAdapter } from "@navo/cache";
+import { compileContext } from "@navo/context";
 import {
   createMockProvider,
   createRuntime,
@@ -5,10 +7,8 @@ import {
   type ProviderRequest,
   type RuntimeTool,
   validateToolInput,
-} from "navo";
-import { MemoryCacheAdapter } from "navo-cache";
-import { compileContext } from "navo-context";
-import { MemoryTelemetryExporter, Telemetry } from "navo-telemetry";
+} from "@navo/navo";
+import { MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
 import { describe, expect, it } from "vitest";
 
 function tool(execute: RuntimeTool["execute"] = async (input) => input): RuntimeTool {

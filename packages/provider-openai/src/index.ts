@@ -1,4 +1,4 @@
-import type { Provider, ProviderRequest, ProviderResponse, ProviderStreamEvent } from "navo";
+import type { Provider, ProviderRequest, ProviderResponse, ProviderStreamEvent } from "@navo/navo";
 import OpenAI from "openai";
 
 export interface OpenAIProviderOptions {

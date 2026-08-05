@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { parseRuntimeEvent, type RuntimeEvent } from "navo-protocol";
+import { parseRuntimeEvent, type RuntimeEvent } from "@navo/protocol";
 
 export const dynamic = "force-dynamic";
 

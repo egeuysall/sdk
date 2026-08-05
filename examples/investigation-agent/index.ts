@@ -1,5 +1,10 @@
-import { createMockProvider, createRuntime, type ProviderRequest, type RuntimeTool } from "navo";
-import { createVercelProvider } from "navo-provider-vercel";
+import {
+  createMockProvider,
+  createRuntime,
+  type ProviderRequest,
+  type RuntimeTool,
+} from "@navo/navo";
+import { createVercelProvider } from "@navo/provider-vercel";
 
 const issue: RuntimeTool = {
   id: "tracker/get-issue",
