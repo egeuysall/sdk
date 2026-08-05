@@ -4,8 +4,8 @@ packages:
   - services/*
   - examples/*
 
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  esbuild: true
 
 minimumReleaseAgeExclude:
   - '@ai-sdk/anthropic@4.0.29'
