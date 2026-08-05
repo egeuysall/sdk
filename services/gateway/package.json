@@ -1,5 +1,5 @@
 {
-  "name": "@navo/gateway",
+  "name": "@runto/gateway",
   "version": "0.1.0",
   "description": "Authenticated MCP gateway for Navo",
   "repository": {
@@ -29,7 +29,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
-    "@navo/mcp": "workspace:*"
+    "@runto/core": "workspace:*",
+    "@runto/mcp": "workspace:*"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@navo/core",
+  "name": "@runto/core",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,11 +24,11 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/cache": "workspace:*",
-    "@navo/context": "workspace:*",
-    "@navo/protocol": "workspace:*",
-    "@navo/scheduler": "workspace:*",
-    "@navo/telemetry": "workspace:*",
+    "@runto/cache": "workspace:*",
+    "@runto/context": "workspace:*",
+    "@runto/protocol": "workspace:*",
+    "@runto/scheduler": "workspace:*",
+    "@runto/telemetry": "workspace:*",
     "ajv": "^8.20.0"
   }
 }

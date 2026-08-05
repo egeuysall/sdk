@@ -1,4 +1,4 @@
-import { createScheduler, type ToolPlanNode } from "@navo/scheduler";
+import { createScheduler, type ToolPlanNode } from "@runto/scheduler";
 import { describe, expect, it } from "vitest";
 
 const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));

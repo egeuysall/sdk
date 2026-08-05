@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { parseRuntimeEvent } from "@navo/protocol";
+import { parseRuntimeEvent } from "@runto/protocol";
 
 export async function GET() {
   const path = process.env.NAVO_EVENT_LOG ?? resolve(process.cwd(), "../../runtime-events.jsonl");

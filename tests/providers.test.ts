@@ -1,7 +1,7 @@
-import { toVercelMessages } from "@navo/adapter-vercel-ai";
-import { createAnthropicProvider } from "@navo/provider-anthropic";
-import { createOpenAIProvider } from "@navo/provider-openai";
-import { createVercelProvider } from "@navo/provider-vercel";
+import { toVercelMessages } from "@runto/adapter-vercel-ai";
+import { createAnthropicProvider } from "@runto/provider-anthropic";
+import { createOpenAIProvider } from "@runto/provider-openai";
+import { createVercelProvider } from "@runto/provider-vercel";
 import { describe, expect, it } from "vitest";
 
 async function collect<T>(stream: AsyncIterable<T>): Promise<T[]> {

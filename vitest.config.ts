@@ -3,23 +3,23 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@navo/cache": new URL("./packages/cache/dist/index.js", import.meta.url).pathname,
-      "@navo/context": new URL("./packages/context/dist/index.js", import.meta.url).pathname,
-      "@navo/protocol": new URL("./packages/protocol/dist/index.js", import.meta.url).pathname,
-      "@navo/scheduler": new URL("./packages/scheduler/dist/index.js", import.meta.url).pathname,
-      "@navo/telemetry": new URL("./packages/telemetry/dist/index.js", import.meta.url).pathname,
-      "@navo/core": new URL("./packages/core/dist/index.js", import.meta.url).pathname,
-      "@navo/benchmark": new URL("./packages/benchmark/dist/index.js", import.meta.url).pathname,
-      "@navo/mcp": new URL("./packages/mcp/dist/index.js", import.meta.url).pathname,
-      "@navo/adapter-vercel-ai": new URL(
+      "@runto/cache": new URL("./packages/cache/dist/index.js", import.meta.url).pathname,
+      "@runto/context": new URL("./packages/context/dist/index.js", import.meta.url).pathname,
+      "@runto/protocol": new URL("./packages/protocol/dist/index.js", import.meta.url).pathname,
+      "@runto/scheduler": new URL("./packages/scheduler/dist/index.js", import.meta.url).pathname,
+      "@runto/telemetry": new URL("./packages/telemetry/dist/index.js", import.meta.url).pathname,
+      "@runto/core": new URL("./packages/core/dist/index.js", import.meta.url).pathname,
+      "@runto/benchmark": new URL("./packages/benchmark/dist/index.js", import.meta.url).pathname,
+      "@runto/mcp": new URL("./packages/mcp/dist/index.js", import.meta.url).pathname,
+      "@runto/adapter-vercel-ai": new URL(
         "./packages/adapter-vercel-ai/dist/index.js",
         import.meta.url,
       ).pathname,
-      "@navo/provider-vercel": new URL("./packages/provider-vercel/dist/index.js", import.meta.url)
+      "@runto/provider-vercel": new URL("./packages/provider-vercel/dist/index.js", import.meta.url)
         .pathname,
-      "@navo/provider-openai": new URL("./packages/provider-openai/dist/index.js", import.meta.url)
+      "@runto/provider-openai": new URL("./packages/provider-openai/dist/index.js", import.meta.url)
         .pathname,
-      "@navo/provider-anthropic": new URL(
+      "@runto/provider-anthropic": new URL(
         "./packages/provider-anthropic/dist/index.js",
         import.meta.url,
       ).pathname,

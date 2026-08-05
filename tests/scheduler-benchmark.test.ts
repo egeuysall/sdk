@@ -1,5 +1,5 @@
-import { runBenchmark } from "@navo/benchmark";
-import { createScheduler } from "@navo/scheduler";
+import { runBenchmark } from "@runto/benchmark";
+import { createScheduler } from "@runto/scheduler";
 import { describe, expect, it } from "vitest";
 
 describe("scheduler and benchmark", () => {

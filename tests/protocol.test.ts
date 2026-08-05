@@ -1,4 +1,4 @@
-import { createRuntimeEvent, parseRuntimeEvent, runtimeEventJsonSchema } from "@navo/protocol";
+import { createRuntimeEvent, parseRuntimeEvent, runtimeEventJsonSchema } from "@runto/protocol";
 import { describe, expect, it } from "vitest";
 
 describe("runtime event protocol", () => {

@@ -5,7 +5,7 @@ import type {
   ProviderRequest,
   ProviderResponse,
   ProviderStreamEvent,
-} from "@navo/core";
+} from "@runto/core";
 
 export interface AnthropicProviderOptions {
   apiKey?: string;

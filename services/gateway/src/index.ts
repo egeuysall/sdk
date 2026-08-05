@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createMcpHttpHandler, McpGateway, type McpServerConfig } from "@navo/mcp";
+import { createMcpHttpHandler, McpGateway, type McpServerConfig } from "@runto/mcp";
 
 export interface GatewayOptions {
   host?: string;

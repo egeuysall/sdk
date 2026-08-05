@@ -1,11 +1,11 @@
-import type { CacheAdapter, CachePolicy } from "@navo/cache";
-import type { ContextCompileInput, ContextCompiler, ContextItem } from "@navo/context";
-import type { JsonSchema } from "@navo/protocol";
-import type { DependencyScheduler } from "@navo/scheduler";
-import type { Telemetry, TelemetryExporter } from "@navo/telemetry";
+import type { CacheAdapter, CachePolicy } from "@runto/cache";
+import type { ContextCompileInput, ContextCompiler, ContextItem } from "@runto/context";
+import type { JsonSchema } from "@runto/protocol";
+import type { DependencyScheduler } from "@runto/scheduler";
+import type { Telemetry, TelemetryExporter } from "@runto/telemetry";
 
-export type { CachePolicy } from "@navo/cache";
-export type { JsonSchema } from "@navo/protocol";
+export type { CachePolicy } from "@runto/cache";
+export type { JsonSchema } from "@runto/protocol";
 
 export type SideEffect = "none" | "read" | "write" | "irreversible";
 

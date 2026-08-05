@@ -2,8 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseRuntimeEvent, type RuntimeEvent } from "@navo/protocol";
-import { JsonlTelemetryExporter } from "@navo/telemetry";
+import { parseRuntimeEvent, type RuntimeEvent } from "@runto/protocol";
+import { JsonlTelemetryExporter } from "@runto/telemetry";
 
 const path = process.env.NAVO_EVENT_LOG ?? "runtime-events.jsonl";
 const exporter = new JsonlTelemetryExporter(path);

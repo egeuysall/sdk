@@ -1,5 +1,5 @@
 {
-  "name": "@navo/mcp",
+  "name": "@runto/mcp",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,8 +24,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
-    "@navo/telemetry": "workspace:*",
+    "@runto/core": "workspace:*",
+    "@runto/telemetry": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^4.0.0"
   }

@@ -20,7 +20,7 @@ representative task set before publishing a performance claim.
 
 ## Publish the SDK
 
-The workspace product name is `navo`, and the scoped `@navo` package family
+The workspace product name is `navo`, and the scoped `@runto` package family
 is available. First verify the package set without publishing:
 
 ```bash
@@ -34,7 +34,7 @@ at the repository root, because the root is only a private workspace manifest:
 pnpm release:publish
 ```
 
-Configure the trusted publisher for each `@navo/*` package in npm with:
+Configure the trusted publisher for each `@runto/*` package in npm with:
 
 - provider: GitHub Actions
 - organization or user: `egeuysall`
@@ -54,7 +54,7 @@ git push origin v0.1.0
 Consumers can then install the SDK with:
 
 ```bash
-pnpm add @navo/core @navo/provider-openai
+pnpm add @runto/core @runto/provider-openai
 ```
 
 ## Deploy Convex event storage
@@ -82,7 +82,7 @@ NAVO_HOST=0.0.0.0
 NAVO_API_KEY="secret-from-secret-manager"
 NAVO_ALLOWED_TOOLS="server/tool-a,server/tool-b"
 NAVO_RATE_LIMIT_PER_MINUTE=120
-pnpm --filter @navo/gateway start
+pnpm --filter @runto/gateway start
 ```
 
 Put TLS and request-size limits in the edge proxy. Keep the allowlist narrow;
@@ -95,7 +95,7 @@ Long-lived SDK users should use `createMCPGateway` so upstream processes close
 with the host application:
 
 ```ts
-import { createMCPGateway } from "@navo/mcp";
+import { createMCPGateway } from "@runto/mcp";
 
 const handle = await createMCPGateway({ servers });
 const runtime = createRuntime({ provider, tools: handle.tools });

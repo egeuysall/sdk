@@ -1,5 +1,5 @@
 {
-  "name": "@navo/provider-openai",
+  "name": "@runto/provider-openai",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
+    "@runto/core": "workspace:*",
     "openai": "^7.4.0"
   }
 }

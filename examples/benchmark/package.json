@@ -7,8 +7,8 @@
     "general": "node --env-file-if-exists=../../.env ../../node_modules/tsx/dist/cli.mjs general.ts"
   },
   "dependencies": {
-    "@navo/benchmark": "workspace:*",
-    "@navo/core": "workspace:*",
-    "@navo/provider-vercel": "workspace:*"
+    "@runto/benchmark": "workspace:*",
+    "@runto/core": "workspace:*",
+    "@runto/provider-vercel": "workspace:*"
   }
 }

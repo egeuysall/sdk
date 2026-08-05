@@ -1,4 +1,4 @@
-import type { ProviderMessage, ProviderToolDefinition, RuntimeTool, ToolCall } from "@navo/core";
+import type { ProviderMessage, ProviderToolDefinition, RuntimeTool, ToolCall } from "@runto/core";
 import { jsonSchema } from "ai";
 
 export interface VercelToolDefinition {

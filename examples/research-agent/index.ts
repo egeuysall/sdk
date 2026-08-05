@@ -3,8 +3,8 @@ import {
   createRuntime,
   type ProviderRequest,
   type RuntimeTool,
-} from "@navo/core";
-import { createVercelProvider } from "@navo/provider-vercel";
+} from "@runto/core";
+import { createVercelProvider } from "@runto/provider-vercel";
 
 const searchDocs: RuntimeTool = {
   id: "docs/search",

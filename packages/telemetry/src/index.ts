@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
+import { type Tracer, trace } from "@opentelemetry/api";
 import {
   createRuntimeEvent,
   type RuntimeEvent,
   type RuntimeEventInput,
   type RuntimeEventType,
-} from "@navo/protocol";
-import { type Tracer, trace } from "@opentelemetry/api";
+} from "@runto/protocol";
 
 export interface TelemetryExporter {
   export(event: RuntimeEvent): void | Promise<void>;

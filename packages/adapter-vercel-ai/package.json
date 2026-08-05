@@ -1,5 +1,5 @@
 {
-  "name": "@navo/adapter-vercel-ai",
+  "name": "@runto/adapter-vercel-ai",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
+    "@runto/core": "workspace:*",
     "ai": "^7.0.51"
   }
 }

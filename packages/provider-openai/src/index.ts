@@ -1,4 +1,4 @@
-import type { Provider, ProviderRequest, ProviderResponse, ProviderStreamEvent } from "@navo/core";
+import type { Provider, ProviderRequest, ProviderResponse, ProviderStreamEvent } from "@runto/core";
 import OpenAI from "openai";
 
 export interface OpenAIProviderOptions {

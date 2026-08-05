@@ -1,5 +1,5 @@
 {
-  "name": "@navo/cli",
+  "name": "@runto/cli",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -28,8 +28,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
-    "@navo/protocol": "workspace:*",
-    "@navo/gateway": "workspace:*"
+    "@runto/core": "workspace:*",
+    "@runto/protocol": "workspace:*",
+    "@runto/gateway": "workspace:*"
   }
 }

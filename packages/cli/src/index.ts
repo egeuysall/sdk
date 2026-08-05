@@ -1,5 +1,5 @@
-import { createEchoProvider, createRuntime } from "@navo/core";
-import { createGatewayServer } from "@navo/gateway";
+import { createEchoProvider, createRuntime } from "@runto/core";
+import { createGatewayServer } from "@runto/gateway";
 
 export async function main(argv = process.argv.slice(2)): Promise<void> {
   const [command, ...rest] = argv;

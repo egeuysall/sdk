@@ -1,5 +1,5 @@
 {
-  "name": "@navo/telemetry",
+  "name": "@runto/telemetry",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/protocol": "workspace:*",
+    "@runto/protocol": "workspace:*",
     "@opentelemetry/api": "^1.9.1"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@navo/provider-anthropic",
+  "name": "@runto/provider-anthropic",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/core": "workspace:*",
+    "@runto/core": "workspace:*",
     "@anthropic-ai/sdk": "^0.115.0"
   }
 }

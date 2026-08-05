@@ -5,14 +5,14 @@ import {
   renderBenchmarkCharts,
   renderToolSchedulingChart,
   runBenchmark,
-} from "@navo/benchmark";
+} from "@runto/benchmark";
 import {
   createMockProvider,
   createRuntime,
   type RuntimeMetrics,
   type RuntimeTool,
-} from "@navo/core";
-import { createVercelProvider } from "@navo/provider-vercel";
+} from "@runto/core";
+import { createVercelProvider } from "@runto/provider-vercel";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const gatewayApiKey = process.env.AI_GATEWAY_API_KEY;

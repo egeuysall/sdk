@@ -11,7 +11,7 @@ importers:
 
   .:
     dependencies:
-      '@navo/protocol':
+      '@runto/protocol':
         specifier: workspace:*
         version: link:packages/protocol
       zod:
@@ -45,7 +45,7 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@navo/protocol':
+      '@runto/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
       next:
@@ -69,55 +69,55 @@ importers:
 
   apps/example-agent:
     dependencies:
-      '@navo/cache':
+      '@runto/cache':
         specifier: workspace:*
         version: link:../../packages/cache
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@navo/mcp':
+      '@runto/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
-      '@navo/provider-vercel':
+      '@runto/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
-      '@navo/telemetry':
+      '@runto/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
 
   examples/benchmark:
     dependencies:
-      '@navo/benchmark':
+      '@runto/benchmark':
         specifier: workspace:*
         version: link:../../packages/benchmark
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@navo/provider-vercel':
+      '@runto/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/investigation-agent:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@navo/provider-vercel':
+      '@runto/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/research-agent:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@navo/provider-vercel':
+      '@runto/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   packages/adapter-vercel-ai:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
       ai:
@@ -130,13 +130,13 @@ importers:
 
   packages/cli:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
-      '@navo/gateway':
+      '@runto/gateway':
         specifier: workspace:*
         version: link:../../services/gateway
-      '@navo/protocol':
+      '@runto/protocol':
         specifier: workspace:*
         version: link:../protocol
 
@@ -144,19 +144,19 @@ importers:
 
   packages/core:
     dependencies:
-      '@navo/cache':
+      '@runto/cache':
         specifier: workspace:*
         version: link:../cache
-      '@navo/context':
+      '@runto/context':
         specifier: workspace:*
         version: link:../context
-      '@navo/protocol':
+      '@runto/protocol':
         specifier: workspace:*
         version: link:../protocol
-      '@navo/scheduler':
+      '@runto/scheduler':
         specifier: workspace:*
         version: link:../scheduler
-      '@navo/telemetry':
+      '@runto/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       ajv:
@@ -168,10 +168,10 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.0
         version: 1.30.0(zod@4.4.3)
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
-      '@navo/telemetry':
+      '@runto/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       zod:
@@ -189,13 +189,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.115.0
         version: 0.115.0(zod@4.4.3)
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
 
   packages/provider-openai:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
       openai:
@@ -210,10 +210,10 @@ importers:
       '@ai-sdk/openai':
         specifier: ^4.0.29
         version: 4.0.29(zod@4.4.3)
-      '@navo/adapter-vercel-ai':
+      '@runto/adapter-vercel-ai':
         specifier: workspace:*
         version: link:../adapter-vercel-ai
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../core
       ai:
@@ -224,28 +224,28 @@ importers:
 
   packages/telemetry:
     dependencies:
-      '@navo/protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.9.1
+      '@runto/protocol':
+        specifier: workspace:*
+        version: link:../protocol
 
   services/gateway:
     dependencies:
-      '@navo/core':
+      '@runto/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@navo/mcp':
+      '@runto/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
 
   services/trace-ingestion:
     dependencies:
-      '@navo/protocol':
+      '@runto/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@navo/telemetry':
+      '@runto/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
 

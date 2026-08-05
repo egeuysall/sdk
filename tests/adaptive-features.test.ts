@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FileCacheAdapter, SqliteCacheAdapter } from "@navo/cache";
+import { FileCacheAdapter, SqliteCacheAdapter } from "@runto/cache";
 import {
   createMockProvider,
   createRecordingProvider,
@@ -12,9 +12,9 @@ import {
   InMemoryWorkflowMemory,
   type ProviderRequest,
   type RuntimeTool,
-} from "@navo/core";
-import { createRuntimeEvent } from "@navo/protocol";
-import { ConvexTelemetryExporter, MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
+} from "@runto/core";
+import { createRuntimeEvent } from "@runto/protocol";
+import { ConvexTelemetryExporter, MemoryTelemetryExporter, Telemetry } from "@runto/telemetry";
 import { describe, expect, it } from "vitest";
 
 function fixtureTool(
