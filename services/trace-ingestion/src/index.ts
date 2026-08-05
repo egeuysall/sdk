@@ -2,13 +2,13 @@ import { timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseRuntimeEvent, type RuntimeEvent } from "@egeuysall/kern-protocol";
-import { JsonlTelemetryExporter } from "@egeuysall/kern-telemetry";
+import { parseRuntimeEvent, type RuntimeEvent } from "navo-protocol";
+import { JsonlTelemetryExporter } from "navo-telemetry";
 
-const path = process.env.AAR_EVENT_LOG ?? "runtime-events.jsonl";
+const path = process.env.NAVO_EVENT_LOG ?? "runtime-events.jsonl";
 const exporter = new JsonlTelemetryExporter(path);
-const apiKey = process.env.AAR_TRACE_API_KEY ?? process.env.AAR_API_KEY;
-const host = process.env.AAR_HOST ?? "127.0.0.1";
+const apiKey = process.env.NAVO_TRACE_API_KEY ?? process.env.NAVO_API_KEY;
+const host = process.env.NAVO_HOST ?? "127.0.0.1";
 const maxBodyBytes = 2_000_000;
 const maxBatchSize = 100;
 
@@ -45,7 +45,7 @@ function authorized(request: import("node:http").IncomingMessage): boolean {
 }
 
 const buckets = new Map<string, { startedAt: number; count: number }>();
-const rateLimit = Math.max(1, Number(process.env.AAR_RATE_LIMIT_PER_MINUTE ?? 120));
+const rateLimit = Math.max(1, Number(process.env.NAVO_RATE_LIMIT_PER_MINUTE ?? 120));
 function allowed(request: import("node:http").IncomingMessage): boolean {
   const key = request.socket.remoteAddress ?? "unknown";
   const now = Date.now();
@@ -64,7 +64,7 @@ function allowed(request: import("node:http").IncomingMessage): boolean {
 }
 
 if (!["127.0.0.1", "localhost", "::1"].includes(host) && !apiKey)
-  throw new Error("AAR_TRACE_API_KEY is required when trace ingestion is not loopback-bound");
+  throw new Error("NAVO_TRACE_API_KEY is required when trace ingestion is not loopback-bound");
 
 const server = createServer(async (request, response) => {
   try {
@@ -105,7 +105,7 @@ const server = createServer(async (request, response) => {
 });
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.AAR_TRACE_PORT ?? 8788);
+  const port = Number(process.env.NAVO_TRACE_PORT ?? 8788);
   server.listen(port, host, () =>
     console.log(`Trace ingestion listening on http://${host}:${port}`),
   );

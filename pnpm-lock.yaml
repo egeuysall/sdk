@@ -11,7 +11,7 @@ importers:
 
   .:
     dependencies:
-      '@egeuysall/kern-protocol':
+      navo-protocol:
         specifier: workspace:*
         version: link:packages/protocol
       zod:
@@ -45,7 +45,7 @@ importers:
 
   apps/dashboard:
     dependencies:
-      '@egeuysall/kern-protocol':
+      navo-protocol:
         specifier: workspace:*
         version: link:../../packages/protocol
       next:
@@ -69,60 +69,60 @@ importers:
 
   apps/example-agent:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../../packages/core
-      '@egeuysall/kern-cache':
+      navo-cache:
         specifier: workspace:*
         version: link:../../packages/cache
-      '@egeuysall/kern-mcp':
+      navo-mcp:
         specifier: workspace:*
         version: link:../../packages/mcp
-      '@egeuysall/kern-provider-vercel':
+      navo-provider-vercel:
         specifier: workspace:*
         version: link:../../packages/provider-vercel
-      '@egeuysall/kern-telemetry':
+      navo-telemetry:
         specifier: workspace:*
         version: link:../../packages/telemetry
 
   examples/benchmark:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../../packages/core
-      '@egeuysall/kern-benchmark':
+      navo-benchmark:
         specifier: workspace:*
         version: link:../../packages/benchmark
-      '@egeuysall/kern-provider-vercel':
+      navo-provider-vercel:
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/investigation-agent:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../../packages/core
-      '@egeuysall/kern-provider-vercel':
+      navo-provider-vercel:
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   examples/research-agent:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../../packages/core
-      '@egeuysall/kern-provider-vercel':
+      navo-provider-vercel:
         specifier: workspace:*
         version: link:../../packages/provider-vercel
 
   packages/adapter-vercel-ai:
     dependencies:
-      '@egeuysall/kern':
-        specifier: workspace:*
-        version: link:../core
       ai:
         specifier: ^7.0.51
         version: 7.0.51(zod@4.4.3)
+      navo:
+        specifier: workspace:*
+        version: link:../core
 
   packages/benchmark: {}
 
@@ -130,13 +130,13 @@ importers:
 
   packages/cli:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../core
-      '@egeuysall/kern-gateway':
+      navo-gateway:
         specifier: workspace:*
         version: link:../../services/gateway
-      '@egeuysall/kern-protocol':
+      navo-protocol:
         specifier: workspace:*
         version: link:../protocol
 
@@ -144,36 +144,36 @@ importers:
 
   packages/core:
     dependencies:
-      '@egeuysall/kern-cache':
-        specifier: workspace:*
-        version: link:../cache
-      '@egeuysall/kern-context':
-        specifier: workspace:*
-        version: link:../context
-      '@egeuysall/kern-protocol':
-        specifier: workspace:*
-        version: link:../protocol
-      '@egeuysall/kern-scheduler':
-        specifier: workspace:*
-        version: link:../scheduler
-      '@egeuysall/kern-telemetry':
-        specifier: workspace:*
-        version: link:../telemetry
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
+      navo-cache:
+        specifier: workspace:*
+        version: link:../cache
+      navo-context:
+        specifier: workspace:*
+        version: link:../context
+      navo-protocol:
+        specifier: workspace:*
+        version: link:../protocol
+      navo-scheduler:
+        specifier: workspace:*
+        version: link:../scheduler
+      navo-telemetry:
+        specifier: workspace:*
+        version: link:../telemetry
 
   packages/mcp:
     dependencies:
-      '@egeuysall/kern':
-        specifier: workspace:*
-        version: link:../core
-      '@egeuysall/kern-telemetry':
-        specifier: workspace:*
-        version: link:../telemetry
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.0
         version: 1.30.0(zod@4.4.3)
+      navo:
+        specifier: workspace:*
+        version: link:../core
+      navo-telemetry:
+        specifier: workspace:*
+        version: link:../telemetry
       zod:
         specifier: ^4.0.0
         version: 4.4.3
@@ -189,13 +189,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.115.0
         version: 0.115.0(zod@4.4.3)
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../core
 
   packages/provider-openai:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../core
       openai:
@@ -210,42 +210,42 @@ importers:
       '@ai-sdk/openai':
         specifier: ^4.0.29
         version: 4.0.29(zod@4.4.3)
-      '@egeuysall/kern':
-        specifier: workspace:*
-        version: link:../core
-      '@egeuysall/kern-adapter-vercel-ai':
-        specifier: workspace:*
-        version: link:../adapter-vercel-ai
       ai:
         specifier: ^7.0.51
         version: 7.0.51(zod@4.4.3)
+      navo:
+        specifier: workspace:*
+        version: link:../core
+      navo-adapter-vercel-ai:
+        specifier: workspace:*
+        version: link:../adapter-vercel-ai
 
   packages/scheduler: {}
 
   packages/telemetry:
     dependencies:
-      '@egeuysall/kern-protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@opentelemetry/api':
         specifier: ^1.9.1
         version: 1.9.1
+      navo-protocol:
+        specifier: workspace:*
+        version: link:../protocol
 
   services/gateway:
     dependencies:
-      '@egeuysall/kern':
+      navo:
         specifier: workspace:*
         version: link:../../packages/core
-      '@egeuysall/kern-mcp':
+      navo-mcp:
         specifier: workspace:*
         version: link:../../packages/mcp
 
   services/trace-ingestion:
     dependencies:
-      '@egeuysall/kern-protocol':
+      navo-protocol:
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@egeuysall/kern-telemetry':
+      navo-telemetry:
         specifier: workspace:*
         version: link:../../packages/telemetry
 

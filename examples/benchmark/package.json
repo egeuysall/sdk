@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern-example-benchmark",
+  "name": "navo-example-benchmark",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,8 +7,8 @@
     "general": "node --env-file-if-exists=../../.env ../../node_modules/tsx/dist/cli.mjs general.ts"
   },
   "dependencies": {
-    "@egeuysall/kern-benchmark": "workspace:*",
-    "@egeuysall/kern": "workspace:*",
-    "@egeuysall/kern-provider-vercel": "workspace:*"
+    "navo-benchmark": "workspace:*",
+    "navo": "workspace:*",
+    "navo-provider-vercel": "workspace:*"
   }
 }

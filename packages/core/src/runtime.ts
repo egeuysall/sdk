@@ -1,25 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
+import { Ajv } from "ajv";
+import { Ajv2020 } from "ajv/dist/2020.js";
 import {
   type CacheAdapter,
   type CacheEntry,
   FileCacheAdapter,
   MemoryCacheAdapter,
   SqliteCacheAdapter,
-} from "@egeuysall/kern-cache";
-import {
-  type ContextCompiler,
-  DeterministicContextCompiler,
-  estimateTokens,
-} from "@egeuysall/kern-context";
-import type { JsonSchema } from "@egeuysall/kern-protocol";
-import {
-  createScheduler,
-  type DependencyScheduler,
-  type ToolPlanNode,
-} from "@egeuysall/kern-scheduler";
-import { createTelemetry, Telemetry } from "@egeuysall/kern-telemetry";
-import { Ajv } from "ajv";
-import { Ajv2020 } from "ajv/dist/2020.js";
+} from "navo-cache";
+import { type ContextCompiler, DeterministicContextCompiler, estimateTokens } from "navo-context";
+import type { JsonSchema } from "navo-protocol";
+import { createScheduler, type DependencyScheduler, type ToolPlanNode } from "navo-scheduler";
+import { createTelemetry, Telemetry } from "navo-telemetry";
 import { createToolRegistry, type InMemoryToolRegistry } from "./discovery.js";
 import { inferToolDependencies, resolveToolCallArguments } from "./planner.js";
 import { type CompiledToolResult, MemoryResultCompiler, type ResultCompiler } from "./result.js";
@@ -331,7 +323,7 @@ function normalizeToolArguments(value: unknown): unknown {
   }
 }
 
-export class AdaptiveRuntime implements Runtime {
+export class NavoRuntime implements Runtime {
   readonly tools: InMemoryToolRegistry;
   private readonly provider: Provider;
   private readonly telemetry: Telemetry;
@@ -1269,7 +1261,7 @@ export class AdaptiveRuntime implements Runtime {
 }
 
 export function createRuntime(options: RuntimeOptions): Runtime {
-  return new AdaptiveRuntime(options);
+  return new NavoRuntime(options);
 }
 
 export function createMockProvider(

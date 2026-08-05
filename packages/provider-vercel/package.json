@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern-provider-vercel",
+  "name": "navo-provider-vercel",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,8 +20,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern-adapter-vercel-ai": "workspace:*",
-    "@egeuysall/kern": "workspace:*",
+    "navo-adapter-vercel-ai": "workspace:*",
+    "navo": "workspace:*",
     "@ai-sdk/anthropic": "^4.0.29",
     "@ai-sdk/openai": "^4.0.29",
     "ai": "^7.0.51"

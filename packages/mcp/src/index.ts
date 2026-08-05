@@ -1,12 +1,3 @@
-import {
-  createToolRegistry,
-  type JsonSchema,
-  type RuntimeTool,
-  type ToolContext,
-  type ToolSummary,
-  validateToolInput,
-} from "@egeuysall/kern";
-import type { Telemetry } from "@egeuysall/kern-telemetry";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import {
   StdioClientTransport,
@@ -16,6 +7,15 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import {
+  createToolRegistry,
+  type JsonSchema,
+  type RuntimeTool,
+  type ToolContext,
+  type ToolSummary,
+  validateToolInput,
+} from "navo";
+import type { Telemetry } from "navo-telemetry";
 import { z } from "zod";
 
 export interface McpServerConfigBase {
@@ -77,7 +77,7 @@ function createUpstreamClient(config: McpServerConfig, onToolsChanged: () => voi
     async connect() {
       if (!connected) {
         client = new Client(
-          { name: "kern-gateway", version: "0.1.0" },
+          { name: "navo-gateway", version: "0.1.0" },
           {
             capabilities: {},
             listChanged: {
@@ -381,7 +381,7 @@ export async function createMCPTools(options: {
 }
 
 export function createMcpServer(gateway: McpGateway): McpServer {
-  const server = new McpServer({ name: "kern-gateway", version: "0.1.0" });
+  const server = new McpServer({ name: "navo-gateway", version: "0.1.0" });
   server.registerTool(
     "search_tools",
     {

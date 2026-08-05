@@ -18,7 +18,7 @@ for (const directory of packageDirectories) {
   if (!packageJson.private) publishable.push({ directory, name: packageJson.name });
 }
 
-const destination = await mkdtemp(join(tmpdir(), "kern-publish-"));
+const destination = await mkdtemp(join(tmpdir(), "navo-publish-"));
 try {
   for (const entry of publishable) {
     execFileSync("pnpm", ["pack", "--pack-destination", destination], {
@@ -30,7 +30,7 @@ try {
   if (tarballs.length !== publishable.length)
     throw new Error(`Expected ${publishable.length} package tarballs, found ${tarballs.length}`);
   if (dryRun) {
-    console.log(`Prepared ${tarballs.length} public Kern package tarballs.`);
+    console.log(`Prepared ${tarballs.length} public Navo package tarballs.`);
   } else {
     for (const tarball of tarballs)
       execFileSync("npm", ["publish", join(destination, tarball), "--access", "public"], {

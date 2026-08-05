@@ -1,10 +1,5 @@
-import {
-  createMockProvider,
-  createRuntime,
-  type ProviderRequest,
-  type RuntimeTool,
-} from "@egeuysall/kern";
-import { createVercelProvider } from "@egeuysall/kern-provider-vercel";
+import { createMockProvider, createRuntime, type ProviderRequest, type RuntimeTool } from "navo";
+import { createVercelProvider } from "navo-provider-vercel";
 
 const issue: RuntimeTool = {
   id: "tracker/get-issue",
@@ -70,7 +65,7 @@ console.log(
     ...(live
       ? {
           maxSteps: 3,
-          signal: AbortSignal.timeout(Number(process.env.AAR_RUN_TIMEOUT_MS ?? 60_000)),
+          signal: AbortSignal.timeout(Number(process.env.NAVO_RUN_TIMEOUT_MS ?? 60_000)),
         }
       : {}),
   }),

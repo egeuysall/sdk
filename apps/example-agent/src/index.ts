@@ -1,12 +1,7 @@
-import {
-  createMockProvider,
-  createRuntime,
-  type ProviderRequest,
-  type RuntimeTool,
-} from "@egeuysall/kern";
-import { MemoryCacheAdapter } from "@egeuysall/kern-cache";
-import { createVercelProvider } from "@egeuysall/kern-provider-vercel";
-import { MemoryTelemetryExporter, Telemetry } from "@egeuysall/kern-telemetry";
+import { createMockProvider, createRuntime, type ProviderRequest, type RuntimeTool } from "navo";
+import { MemoryCacheAdapter } from "navo-cache";
+import { createVercelProvider } from "navo-provider-vercel";
+import { MemoryTelemetryExporter, Telemetry } from "navo-telemetry";
 
 const issueTool: RuntimeTool<{ issueId: string }, unknown> = {
   id: "github/get_issue",
@@ -107,7 +102,7 @@ const result = await runtime.run({
   ...(live
     ? {
         maxSteps: 6,
-        signal: AbortSignal.timeout(Number(process.env.AAR_RUN_TIMEOUT_MS ?? 120_000)),
+        signal: AbortSignal.timeout(Number(process.env.NAVO_RUN_TIMEOUT_MS ?? 120_000)),
       }
     : {}),
   context: [

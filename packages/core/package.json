@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern",
+  "name": "navo",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,11 +20,11 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern-cache": "workspace:*",
-    "@egeuysall/kern-context": "workspace:*",
-    "@egeuysall/kern-protocol": "workspace:*",
-    "@egeuysall/kern-scheduler": "workspace:*",
-    "@egeuysall/kern-telemetry": "workspace:*",
+    "navo-cache": "workspace:*",
+    "navo-context": "workspace:*",
+    "navo-protocol": "workspace:*",
+    "navo-scheduler": "workspace:*",
+    "navo-telemetry": "workspace:*",
     "ajv": "^8.20.0"
   }
 }

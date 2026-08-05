@@ -49,7 +49,7 @@ export default async function BenchmarksPage() {
     <main>
       <div className="top">
         <div>
-          <div className="eyebrow">Kern / benchmark evidence</div>
+          <div className="eyebrow">Navo / benchmark evidence</div>
           <h1>Measured, not promised.</h1>
           <p>Control and treatment results are loaded from the latest local benchmark artifacts.</p>
         </div>

@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern-adapter-vercel-ai",
+  "name": "navo-adapter-vercel-ai",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -20,7 +20,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern": "workspace:*",
+    "navo": "workspace:*",
     "ai": "^7.0.51"
   }
 }

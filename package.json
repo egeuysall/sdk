@@ -1,5 +1,5 @@
 {
-  "name": "kern",
+  "name": "navo",
   "private": true,
   "type": "module",
   "version": "0.1.0",
@@ -13,8 +13,8 @@
     "build": "pnpm -r --if-present build",
     "test": "pnpm build && vitest run",
     "test:watch": "vitest",
-    "benchmark": "pnpm --filter @egeuysall/kern-example-benchmark start",
-    "benchmark:general": "pnpm --filter @egeuysall/kern-example-benchmark general",
+    "benchmark": "pnpm --filter navo-example-benchmark start",
+    "benchmark:general": "pnpm --filter navo-example-benchmark general",
     "release:check": "node scripts/publish-packages.mjs --dry-run",
     "release:publish": "node scripts/publish-packages.mjs",
     "convex:dev": "pnpm exec convex dev",
@@ -36,7 +36,7 @@
     "convex": "^1.43.0"
   },
   "dependencies": {
-    "@egeuysall/kern-protocol": "workspace:*",
+    "navo-protocol": "workspace:*",
     "zod": "^4.4.3"
   }
 }

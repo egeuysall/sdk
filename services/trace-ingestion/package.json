@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern-trace-ingestion",
+  "name": "navo-trace-ingestion",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -11,7 +11,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern-protocol": "workspace:*",
-    "@egeuysall/kern-telemetry": "workspace:*"
+    "navo-protocol": "workspace:*",
+    "navo-telemetry": "workspace:*"
   }
 }

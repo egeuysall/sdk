@@ -11,14 +11,10 @@ import {
   InMemoryWorkflowMemory,
   type ProviderRequest,
   type RuntimeTool,
-} from "@egeuysall/kern";
-import { FileCacheAdapter, SqliteCacheAdapter } from "@egeuysall/kern-cache";
-import { createRuntimeEvent } from "@egeuysall/kern-protocol";
-import {
-  ConvexTelemetryExporter,
-  MemoryTelemetryExporter,
-  Telemetry,
-} from "@egeuysall/kern-telemetry";
+} from "navo";
+import { FileCacheAdapter, SqliteCacheAdapter } from "navo-cache";
+import { createRuntimeEvent } from "navo-protocol";
+import { ConvexTelemetryExporter, MemoryTelemetryExporter, Telemetry } from "navo-telemetry";
 import { describe, expect, it } from "vitest";
 
 function fixtureTool(
@@ -53,7 +49,7 @@ describe("production runtime seams", () => {
   });
 
   it("prunes expired and high-cardinality file cache entries", async () => {
-    const directory = await mkdtemp(join(tmpdir(), "kern-file-cache-"));
+    const directory = await mkdtemp(join(tmpdir(), "navo-file-cache-"));
     const cache = new FileCacheAdapter(directory, 2);
     await cache.set("expired", { value: 0, createdAt: 1, expiresAt: Date.now() - 1 });
     await expect(cache.get("expired")).resolves.toBeUndefined();

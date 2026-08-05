@@ -5,7 +5,7 @@ import type {
   ProviderRequest,
   ProviderResponse,
   ProviderStreamEvent,
-} from "@egeuysall/kern";
+} from "navo";
 
 export interface AnthropicProviderOptions {
   apiKey?: string;

@@ -3,7 +3,7 @@ import {
   renderBenchmarkCharts,
   renderToolSchedulingChart,
   runBenchmark,
-} from "@egeuysall/kern-benchmark";
+} from "navo-benchmark";
 import { describe, expect, it } from "vitest";
 
 const result: BenchmarkResult = {

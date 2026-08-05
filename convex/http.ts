@@ -1,5 +1,5 @@
-import { parseRuntimeEvent } from "@egeuysall/kern-protocol";
 import { httpRouter } from "convex/server";
+import { parseRuntimeEvent } from "navo-protocol";
 import { internal } from "./_generated/api";
 import { httpAction } from "./_generated/server";
 
@@ -9,7 +9,7 @@ http.route({
   path: "/events",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const expected = process.env.AAR_CONVEX_INGEST_KEY;
+    const expected = process.env.NAVO_CONVEX_INGEST_KEY;
     if (!expected)
       return new Response(JSON.stringify({ error: "Ingest key is not configured" }), {
         status: 503,

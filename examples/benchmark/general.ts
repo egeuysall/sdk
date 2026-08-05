@@ -1,12 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import {
-  createMockProvider,
-  createRuntime,
-  type RuntimeMetrics,
-  type RuntimeTool,
-} from "@egeuysall/kern";
-import { type BenchmarkResult, type BenchmarkRun, runBenchmark } from "@egeuysall/kern-benchmark";
+import { createMockProvider, createRuntime, type RuntimeMetrics, type RuntimeTool } from "navo";
+import { type BenchmarkResult, type BenchmarkRun, runBenchmark } from "navo-benchmark";
 
 type WorkloadKind = "independent" | "chain" | "write-barrier";
 
@@ -18,11 +13,11 @@ interface Workload {
   maxConcurrency: number;
 }
 
-const tasksPerWorkload = positiveInt(process.env.KERN_GENERAL_BENCHMARK_TASKS, 12, 100);
-const delayMs = positiveInt(process.env.KERN_GENERAL_TOOL_DELAY_MS, 30, 10_000);
+const tasksPerWorkload = positiveInt(process.env.NAVO_GENERAL_BENCHMARK_TASKS, 12, 100);
+const delayMs = positiveInt(process.env.NAVO_GENERAL_TOOL_DELAY_MS, 30, 10_000);
 const outputDirectory = resolve(
   process.cwd(),
-  process.env.KERN_GENERAL_BENCHMARK_OUTPUT ?? "../../artifacts/benchmarks/general",
+  process.env.NAVO_GENERAL_BENCHMARK_OUTPUT ?? "../../artifacts/benchmarks/general",
 );
 
 function positiveInt(value: string | undefined, fallback: number, max: number): number {

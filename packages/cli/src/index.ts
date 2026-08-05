@@ -1,12 +1,12 @@
-import { createEchoProvider, createRuntime } from "@egeuysall/kern";
-import { createGatewayServer } from "@egeuysall/kern-gateway";
+import { createEchoProvider, createRuntime } from "navo";
+import { createGatewayServer } from "navo-gateway";
 
 export async function main(argv = process.argv.slice(2)): Promise<void> {
   const [command, ...rest] = argv;
   if (command === "run") {
     const taskIndex = rest.indexOf("--task");
     const task = taskIndex >= 0 ? rest[taskIndex + 1] : rest.join(" ");
-    if (!task) throw new Error('Usage: kern run --task "your task"');
+    if (!task) throw new Error('Usage: navo run --task "your task"');
     const runtime = createRuntime({
       provider: createEchoProvider(),
       telemetry: { exporter: "jsonl" },
@@ -21,7 +21,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
     return;
   }
   if (command === "help" || !command) {
-    console.log("kern run --task <task>\nkern serve");
+    console.log("navo run --task <task>\nnavo serve");
     return;
   }
   throw new Error(`Unknown command: ${command}`);

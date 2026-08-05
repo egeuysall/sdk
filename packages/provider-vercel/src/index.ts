@@ -1,17 +1,8 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
-import type {
-  Provider,
-  ProviderRequest,
-  ProviderResponse,
-  ProviderStreamEvent,
-} from "@egeuysall/kern";
-import {
-  fromVercelToolCall,
-  toVercelMessages,
-  toVercelTools,
-} from "@egeuysall/kern-adapter-vercel-ai";
 import { createGateway, generateText, streamText } from "ai";
+import type { Provider, ProviderRequest, ProviderResponse, ProviderStreamEvent } from "navo";
+import { fromVercelToolCall, toVercelMessages, toVercelTools } from "navo-adapter-vercel-ai";
 
 export interface VercelProviderOptions {
   model: string | unknown;

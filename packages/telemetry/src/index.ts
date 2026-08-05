@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
+import { type Tracer, trace } from "@opentelemetry/api";
 import {
   createRuntimeEvent,
   type RuntimeEvent,
   type RuntimeEventInput,
   type RuntimeEventType,
-} from "@egeuysall/kern-protocol";
-import { type Tracer, trace } from "@opentelemetry/api";
+} from "navo-protocol";
 
 export interface TelemetryExporter {
   export(event: RuntimeEvent): void | Promise<void>;
@@ -112,7 +112,7 @@ export class ConvexTelemetryExporter implements TelemetryExporter {
 export class OpenTelemetryExporter implements TelemetryExporter {
   private readonly tracer: Tracer;
 
-  constructor(name = "kern") {
+  constructor(name = "navo") {
     this.tracer = trace.getTracer(name);
   }
 

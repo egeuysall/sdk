@@ -1,25 +1,20 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import {
-  createMockProvider,
-  createRuntime,
-  type RuntimeMetrics,
-  type RuntimeTool,
-} from "@egeuysall/kern";
+import { createMockProvider, createRuntime, type RuntimeMetrics, type RuntimeTool } from "navo";
 import {
   type BenchmarkRun,
   renderBenchmarkCharts,
   renderToolSchedulingChart,
   runBenchmark,
-} from "@egeuysall/kern-benchmark";
-import { createVercelProvider } from "@egeuysall/kern-provider-vercel";
+} from "navo-benchmark";
+import { createVercelProvider } from "navo-provider-vercel";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const gatewayApiKey = process.env.AI_GATEWAY_API_KEY;
-const live = Boolean(gatewayApiKey && process.env.AAR_BENCHMARK_LIVE !== "0");
+const live = Boolean(gatewayApiKey && process.env.NAVO_BENCHMARK_LIVE !== "0");
 const gatewayPricing = {
-  input: Number(process.env.AAR_BENCHMARK_INPUT_COST_PER_MILLION ?? 0),
-  output: Number(process.env.AAR_BENCHMARK_OUTPUT_COST_PER_MILLION ?? 0),
+  input: Number(process.env.NAVO_BENCHMARK_INPUT_COST_PER_MILLION ?? 0),
+  output: Number(process.env.NAVO_BENCHMARK_OUTPUT_COST_PER_MILLION ?? 0),
 };
 
 const positiveInt = (value: string | undefined, fallback: number, max: number): number => {
@@ -173,17 +168,17 @@ const incidentSources: IncidentSource[] = [
   },
 ];
 
-const incidentDelayMs = positiveInt(process.env.AAR_INCIDENT_TOOL_DELAY_MS, 120, 10_000);
+const incidentDelayMs = positiveInt(process.env.NAVO_INCIDENT_TOOL_DELAY_MS, 120, 10_000);
 const incidentMaxConcurrency = Math.min(
   incidentSources.length,
   positiveInt(
-    process.env.AAR_INCIDENT_MAX_CONCURRENCY,
+    process.env.NAVO_INCIDENT_MAX_CONCURRENCY,
     incidentSources.length,
     incidentSources.length,
   ),
 );
-const taskCount = positiveInt(process.env.AAR_BENCHMARK_TASKS, live ? 3 : 6, 100);
-const treatmentReasoningEffort = process.env.AAR_BENCHMARK_TREATMENT_REASONING_EFFORT ?? "low";
+const taskCount = positiveInt(process.env.NAVO_BENCHMARK_TASKS, live ? 3 : 6, 100);
+const treatmentReasoningEffort = process.env.NAVO_BENCHMARK_TREATMENT_REASONING_EFFORT ?? "low";
 const incidentTask = `
 You are the incident commander investigating production issue ENG-142.
 Use every one of these read-only sources exactly once before writing the final report:
@@ -302,7 +297,7 @@ function successfulIncidentReport(output: string, metrics: RuntimeMetrics): bool
 async function run(parallelExecution: boolean, task: string): Promise<BenchmarkRun> {
   const started = Date.now();
   const signal = live
-    ? AbortSignal.timeout(Number(process.env.AAR_RUN_TIMEOUT_MS ?? 120_000))
+    ? AbortSignal.timeout(Number(process.env.NAVO_RUN_TIMEOUT_MS ?? 120_000))
     : undefined;
   try {
     const result = await makeIncidentRuntime(parallelExecution).run({
@@ -388,7 +383,7 @@ const report = {
   pricing: {
     inputPerMillionTokens: gatewayPricing.input,
     outputPerMillionTokens: gatewayPricing.output,
-    source: "AAR_BENCHMARK_INPUT_COST_PER_MILLION and AAR_BENCHMARK_OUTPUT_COST_PER_MILLION",
+    source: "NAVO_BENCHMARK_INPUT_COST_PER_MILLION and NAVO_BENCHMARK_OUTPUT_COST_PER_MILLION",
   },
   primaryMetric: benchmark.primaryMetric,
   control: benchmark.control,
@@ -425,7 +420,7 @@ const report = {
 
 const outputDirectory = resolve(
   process.cwd(),
-  process.env.AAR_BENCHMARK_OUTPUT ?? "../../artifacts/benchmarks/latest",
+  process.env.NAVO_BENCHMARK_OUTPUT ?? "../../artifacts/benchmarks/latest",
 );
 const charts = renderBenchmarkCharts(report, {
   provider: live ? "Vercel AI Gateway" : "deterministic mock",

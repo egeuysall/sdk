@@ -1,5 +1,5 @@
 {
-  "name": "@egeuysall/kern-example-agent",
+  "name": "navo-example-agent",
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -11,10 +11,10 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern-cache": "workspace:*",
-    "@egeuysall/kern": "workspace:*",
-    "@egeuysall/kern-mcp": "workspace:*",
-    "@egeuysall/kern-provider-vercel": "workspace:*",
-    "@egeuysall/kern-telemetry": "workspace:*"
+    "navo-cache": "workspace:*",
+    "navo": "workspace:*",
+    "navo-mcp": "workspace:*",
+    "navo-provider-vercel": "workspace:*",
+    "navo-telemetry": "workspace:*"
   }
 }

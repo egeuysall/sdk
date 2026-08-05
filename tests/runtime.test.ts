@@ -5,10 +5,10 @@ import {
   type ProviderRequest,
   type RuntimeTool,
   validateToolInput,
-} from "@egeuysall/kern";
-import { MemoryCacheAdapter } from "@egeuysall/kern-cache";
-import { compileContext } from "@egeuysall/kern-context";
-import { MemoryTelemetryExporter, Telemetry } from "@egeuysall/kern-telemetry";
+} from "navo";
+import { MemoryCacheAdapter } from "navo-cache";
+import { compileContext } from "navo-context";
+import { MemoryTelemetryExporter, Telemetry } from "navo-telemetry";
 import { describe, expect, it } from "vitest";
 
 function tool(execute: RuntimeTool["execute"] = async (input) => input): RuntimeTool {

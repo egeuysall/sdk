@@ -1,12 +1,12 @@
 {
-  "name": "@egeuysall/kern-example-investigation-agent",
+  "name": "navo-example-investigation-agent",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=../../.env ../../node_modules/tsx/dist/cli.mjs index.ts"
   },
   "dependencies": {
-    "@egeuysall/kern": "workspace:*",
-    "@egeuysall/kern-provider-vercel": "workspace:*"
+    "navo": "workspace:*",
+    "navo-provider-vercel": "workspace:*"
   }
 }

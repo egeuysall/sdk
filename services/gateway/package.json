@@ -1,7 +1,7 @@
 {
-  "name": "@egeuysall/kern-gateway",
+  "name": "navo-gateway",
   "version": "0.1.0",
-  "description": "Authenticated MCP gateway for Kern",
+  "description": "Authenticated MCP gateway for Navo",
   "license": "Apache-2.0",
   "publishConfig": {
     "access": "public"
@@ -25,7 +25,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@egeuysall/kern": "workspace:*",
-    "@egeuysall/kern-mcp": "workspace:*"
+    "navo": "workspace:*",
+    "navo-mcp": "workspace:*"
   }
 }

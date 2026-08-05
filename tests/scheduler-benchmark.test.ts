@@ -1,5 +1,5 @@
-import { runBenchmark } from "@egeuysall/kern-benchmark";
-import { createScheduler } from "@egeuysall/kern-scheduler";
+import { runBenchmark } from "navo-benchmark";
+import { createScheduler } from "navo-scheduler";
 import { describe, expect, it } from "vitest";
 
 describe("scheduler and benchmark", () => {

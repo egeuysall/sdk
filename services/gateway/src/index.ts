@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createMcpHttpHandler, McpGateway, type McpServerConfig } from "@egeuysall/kern-mcp";
+import { createMcpHttpHandler, McpGateway, type McpServerConfig } from "navo-mcp";
 
 export interface GatewayOptions {
   host?: string;
@@ -80,22 +80,22 @@ class FixedWindowLimiter {
 }
 
 export async function createGatewayServer(options: GatewayOptions = {}) {
-  const host = options.host ?? process.env.AAR_HOST ?? "127.0.0.1";
-  const port = options.port ?? Number(process.env.AAR_PORT ?? 8787);
-  const apiKey = options.apiKey ?? process.env.AAR_API_KEY;
-  const allowedTools = options.allowedTools ?? parseAllowedTools(process.env.AAR_ALLOWED_TOOLS);
+  const host = options.host ?? process.env.NAVO_HOST ?? "127.0.0.1";
+  const port = options.port ?? Number(process.env.NAVO_PORT ?? 8787);
+  const apiKey = options.apiKey ?? process.env.NAVO_API_KEY;
+  const allowedTools = options.allowedTools ?? parseAllowedTools(process.env.NAVO_ALLOWED_TOOLS);
   const limiter = new FixedWindowLimiter(
-    Math.max(1, options.requestsPerMinute ?? Number(process.env.AAR_RATE_LIMIT_PER_MINUTE ?? 120)),
+    Math.max(1, options.requestsPerMinute ?? Number(process.env.NAVO_RATE_LIMIT_PER_MINUTE ?? 120)),
   );
   const loopback = isLoopbackHost(host);
   if (!loopback && !apiKey)
-    throw new Error("AAR_API_KEY is required when the gateway is not loopback-bound");
+    throw new Error("NAVO_API_KEY is required when the gateway is not loopback-bound");
   if (!loopback && !allowedTools?.length)
-    throw new Error("AAR_ALLOWED_TOOLS is required when the gateway is not loopback-bound");
-  const gateway = new McpGateway(options.servers ?? parseServers(process.env.AAR_MCP_SERVERS), {
+    throw new Error("NAVO_ALLOWED_TOOLS is required when the gateway is not loopback-bound");
+  const gateway = new McpGateway(options.servers ?? parseServers(process.env.NAVO_MCP_SERVERS), {
     allowedTools,
-    projectId: options.projectId ?? process.env.AAR_PROJECT_ID,
-    environment: options.environment ?? process.env.AAR_ENVIRONMENT,
+    projectId: options.projectId ?? process.env.NAVO_PROJECT_ID,
+    environment: options.environment ?? process.env.NAVO_ENVIRONMENT,
   });
   await gateway.refresh();
   const mcpHandler = createMcpHttpHandler(gateway);
@@ -198,12 +198,12 @@ function parseServers(value?: string): McpServerConfig[] {
     const parsed = JSON.parse(value) as unknown;
     return Array.isArray(parsed) ? (parsed as McpServerConfig[]) : [];
   } catch {
-    throw new Error("AAR_MCP_SERVERS must be valid JSON");
+    throw new Error("NAVO_MCP_SERVERS must be valid JSON");
   }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const app = await createGatewayServer();
   await app.listen();
-  console.log(`Kern gateway listening on http://${app.host}:${app.port}`);
+  console.log(`Navo gateway listening on http://${app.host}:${app.port}`);
 }

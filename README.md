@@ -1,4 +1,4 @@
-# Kern
+# Navo
 
 Framework-neutral TypeScript runtime for tool-using agents. It keeps a
 transparent control path, then lets discovery, schema/result/context
@@ -11,9 +11,9 @@ speculation be enabled independently.
 pnpm install
 pnpm test
 pnpm build
-pnpm --filter @egeuysall/kern-example-agent start
-pnpm --filter @egeuysall/kern-example-research-agent start
-pnpm --filter @egeuysall/kern-example-investigation-agent start
+pnpm --filter navo-example-agent start
+pnpm --filter navo-example-research-agent start
+pnpm --filter navo-example-investigation-agent start
 pnpm benchmark
 pnpm benchmark:general
 ```
@@ -25,14 +25,14 @@ the default provider:
 ```bash
 cp .env.example .env
 # edit .env and set AI_GATEWAY_API_KEY
-pnpm --filter @egeuysall/kern-example-research-agent start
+pnpm --filter navo-example-research-agent start
 ```
 
 The examples then use `createVercelProvider({ gateway: true })`. Direct
 `createOpenAIProvider` and `createAnthropicProvider` adapters remain available.
 
-The local CLI is available with `node packages/cli/bin/kern.js help`. Start the
-loopback gateway with `pnpm --filter @egeuysall/kern-gateway start`.
+The local CLI is available with `node packages/cli/bin/navo.js help`. Start the
+loopback gateway with `pnpm --filter navo-gateway start`.
 `pnpm benchmark` runs a control-vs-treatment production-incident benchmark and
 prints p95 latency, success rate, cost, and percentage deltas. Both groups use
 the same model-driven task and provider settings. The task asks GPT-5 to
@@ -43,11 +43,11 @@ execution; treatment uses validated read-only scheduling, bounded parallel
 execution, result compaction, and explicit safe batching guidance. With
 `AI_GATEWAY_API_KEY` present it uses
 Gateway by default; set
-`AAR_BENCHMARK_LIVE=0` to force the deterministic local benchmark. Live mode
+`NAVO_BENCHMARK_LIVE=0` to force the deterministic local benchmark. Live mode
 is a local measurement, not a provider performance claim:
 
 ```bash
-AAR_BENCHMARK_LIVE=1 pnpm benchmark
+NAVO_BENCHMARK_LIVE=1 pnpm benchmark
 ```
 
 Each run also writes `artifacts/benchmarks/latest/benchmark-results.json` and
@@ -72,19 +72,19 @@ End-to-end latency includes Gateway/model time. Tool-phase latency excludes
 that model time, which is why the tool chart can show a larger improvement.
 
 Live mode defaults to three tasks to make p95 less dependent on one request;
-set `AAR_BENCHMARK_TASKS` lower if you are testing a paid key. Set
-`AAR_BENCHMARK_INPUT_COST_PER_MILLION` and
-`AAR_BENCHMARK_OUTPUT_COST_PER_MILLION` to your model's current pricing if you
+set `NAVO_BENCHMARK_TASKS` lower if you are testing a paid key. Set
+`NAVO_BENCHMARK_INPUT_COST_PER_MILLION` and
+`NAVO_BENCHMARK_OUTPUT_COST_PER_MILLION` to your model's current pricing if you
 want meaningful cost metrics; the runtime cannot infer gateway pricing safely.
 The defaults in `.env.example` are the published GPT-5 rates and should be
-updated when the Gateway model changes. `AAR_INCIDENT_TOOL_DELAY_MS` and
-`AAR_INCIDENT_MAX_CONCURRENCY` control the local I/O fixture and scheduler
+updated when the Gateway model changes. `NAVO_INCIDENT_TOOL_DELAY_MS` and
+`NAVO_INCIDENT_MAX_CONCURRENCY` control the local I/O fixture and scheduler
 ceiling; they do not change the model or claim provider-side speed.
 
 ## SDK
 
 ```ts
-import { createMockProvider, createRuntime } from "@egeuysall/kern";
+import { createMockProvider, createRuntime } from "navo";
 
 const runtime = createRuntime({
   provider: createMockProvider(async () => ({ text: "done", toolCalls: [] })),
@@ -96,7 +96,7 @@ const result = await runtime.run({ task: "Summarize the state" });
 console.log(result.output, result.metrics);
 ```
 
-The stable event schema lives in `@egeuysall/kern-protocol`. Events can
+The stable event schema lives in `navo-protocol`. Events can
 be sent to memory, JSONL, OpenTelemetry-compatible exporters, or a managed
 ingestion service. Telemetry strings are redacted by default; enable
 `captureContent` only in a trusted environment. The local gateway exposes the
@@ -116,7 +116,7 @@ same event records and tool registry through HTTP.
 - `packages/provider-openai`: direct OpenAI Responses API adapter
 - `packages/provider-anthropic`: direct Anthropic Messages API adapter
 - `packages/adapter-vercel-ai`: RuntimeTool-to-Vercel tool conversion
-- `packages/cli`: `kern` local CLI
+- `packages/cli`: `navo` local CLI
 - `services/gateway`: local HTTP/MCP-style gateway
 - `services/trace-ingestion`: JSONL event ingestion service
 - `apps/dashboard`: local trace/performance/policy/usage portal
@@ -127,8 +127,8 @@ same event records and tool registry through HTTP.
 
 The local implementation uses memory/filesystem/SQLite adapters and a small
 local dashboard. Convex is the implemented hosted event store; deploy it with
-`pnpm convex:deploy` and set `AAR_CONVEX_URL` plus
-`AAR_CONVEX_INGEST_KEY`. Raw Postgres, ClickHouse, S3, Clerk, and Stripe remain
+`pnpm convex:deploy` and set `NAVO_CONVEX_URL` plus
+`NAVO_CONVEX_INGEST_KEY`. Raw Postgres, ClickHouse, S3, Clerk, and Stripe remain
 deployment-specific integrations. Speculation is guarded read-only execution
 only; no write is ever speculated. Replay, workflow memory, dependency
 inference, cancellation, retries, and MCP invalidation are implemented.

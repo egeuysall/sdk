@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { parseRuntimeEvent, type RuntimeEvent } from "@egeuysall/kern-protocol";
+import { parseRuntimeEvent, type RuntimeEvent } from "navo-protocol";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +8,7 @@ async function events(): Promise<RuntimeEvent[]> {
   try {
     return (
       await readFile(
-        process.env.AAR_EVENT_LOG ?? resolve(process.cwd(), "../../runtime-events.jsonl"),
+        process.env.NAVO_EVENT_LOG ?? resolve(process.cwd(), "../../runtime-events.jsonl"),
         "utf8",
       )
     )
@@ -40,7 +40,7 @@ export default async function Page() {
     <main>
       <div className="top">
         <div>
-          <div className="eyebrow">Kern / local portal</div>
+          <div className="eyebrow">Navo / local portal</div>
           <h1>Computer-speed traces.</h1>
           <p>
             One event protocol for control runs, optimized treatment, policies, performance, usage,
@@ -91,7 +91,7 @@ export default async function Page() {
             </div>
           ))}
         {!traceEvents.length && (
-          <p>No JSONL events yet. Run the example agent or set AAR_EVENT_LOG.</p>
+          <p>No JSONL events yet. Run the example agent or set NAVO_EVENT_LOG.</p>
         )}
       </section>
       <section className="grid">

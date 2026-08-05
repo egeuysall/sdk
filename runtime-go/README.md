@@ -1,4 +1,4 @@
-# Kern Go runtime
+# Navo Go runtime
 
 Standard-library Go runtime for bounded tool scheduling and direct OpenAI or
 Anthropic HTTP adapters.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kern",
+  title: "Navo",
   description: "Local traces, performance, policies, usage, and billing seams.",
 };
 

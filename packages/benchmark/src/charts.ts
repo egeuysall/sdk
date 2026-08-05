@@ -183,7 +183,7 @@ function latencyChart(result: BenchmarkResult, options: BenchmarkChartOptions): 
   const subtitle = `${provider}${model} • ${count} benchmark task${count === 1 ? "" : "s"} • ${failures} failed • lower is better${description}`;
   const note =
     count < 4
-      ? `Small sample (n=${count}); failed attempts are marked red. Expand AAR_BENCHMARK_TASKS before making a general claim.`
+      ? `Small sample (n=${count}); failed attempts are marked red. Expand NAVO_BENCHMARK_TASKS before making a general claim.`
       : `Successful p95 change: ${formatImprovement(p95Delta)}. All-attempt p95 change: ${formatImprovement(attemptP95Delta)}.`;
   const body = `<g>
     ${grid}
@@ -337,7 +337,7 @@ function frontierChart(result: BenchmarkResult, options: BenchmarkChartOptions):
       <rect x="350" y="330" width="900" height="220" rx="28" fill="${COLORS.background}" stroke="${COLORS.grid}" stroke-width="2"/>
       <text x="800" y="410" text-anchor="middle" fill="${COLORS.ink}" font-family="${FONT}" font-size="28" font-weight="700">Cost chart unavailable</text>
       <text x="800" y="455" text-anchor="middle" fill="${COLORS.muted}" font-family="${FONT}" font-size="16">${reason}</text>
-      <text x="800" y="487" text-anchor="middle" fill="${COLORS.muted}" font-family="${FONT}" font-size="16">${reason.startsWith("Set") ? "AAR_BENCHMARK_INPUT_COST_PER_MILLION / OUTPUT_COST_PER_MILLION" : "Use the summary chart for failure and success rates."}</text>
+      <text x="800" y="487" text-anchor="middle" fill="${COLORS.muted}" font-family="${FONT}" font-size="16">${reason.startsWith("Set") ? "NAVO_BENCHMARK_INPUT_COST_PER_MILLION / OUTPUT_COST_PER_MILLION" : "Use the summary chart for failure and success rates."}</text>
     </g>`;
     return svgShell(
       "Runtime cost-success frontier",

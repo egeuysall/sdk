@@ -1,8 +1,4 @@
-import {
-  createRuntimeEvent,
-  parseRuntimeEvent,
-  runtimeEventJsonSchema,
-} from "@egeuysall/kern-protocol";
+import { createRuntimeEvent, parseRuntimeEvent, runtimeEventJsonSchema } from "navo-protocol";
 import { describe, expect, it } from "vitest";
 
 describe("runtime event protocol", () => {
