@@ -27,11 +27,22 @@ is available. First verify the package set without publishing:
 pnpm release:check
 ```
 
-Configure the trusted publisher for each public package, then tag a release.
-The release workflow
-uses npm trusted publishing with GitHub Actions OIDC. It requires the npm
-trusted publisher to be configured for this repository and workflow, and the
-package versions must be advanced before the tag is pushed.
+Configure the trusted publisher for each `@navo/*` package in npm with:
+
+- provider: GitHub Actions
+- organization or user: `egeuysall`
+- repository: `sdk`
+- workflow filename: `release.yml`
+- allowed action: `npm publish`
+
+The release workflow uses npm trusted publishing with GitHub Actions OIDC, so
+it does not need an npm token. Advance the package versions, commit them, and
+push a matching tag to publish:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
 
 Consumers can then install the SDK with:
 

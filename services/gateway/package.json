@@ -2,6 +2,10 @@
   "name": "@navo/gateway",
   "version": "0.1.0",
   "description": "Authenticated MCP gateway for Navo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egeuysall/sdk"
+  },
   "license": "Apache-2.0",
   "publishConfig": {
     "access": "public"
