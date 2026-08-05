@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vitest/globals"],
+    "baseUrl": ".",
+    "paths": {
+      "@egeuysall/kern-adapter-vercel-ai": ["packages/adapter-vercel-ai/src/index.ts"],
+      "@egeuysall/kern-benchmark": ["packages/benchmark/src/index.ts"],
+      "@egeuysall/kern-cache": ["packages/cache/src/index.ts"],
+      "@egeuysall/kern-context": ["packages/context/src/index.ts"],
+      "@egeuysall/kern": ["packages/core/src/index.ts"],
+      "@egeuysall/kern-mcp": ["packages/mcp/src/index.ts"],
+      "@egeuysall/kern-provider-anthropic": ["packages/provider-anthropic/src/index.ts"],
+      "@egeuysall/kern-provider-openai": ["packages/provider-openai/src/index.ts"],
+      "@egeuysall/kern-provider-vercel": ["packages/provider-vercel/src/index.ts"],
+      "@egeuysall/kern-protocol": ["packages/protocol/src/index.ts"],
+      "@egeuysall/kern-scheduler": ["packages/scheduler/src/index.ts"],
+      "@egeuysall/kern-telemetry": ["packages/telemetry/src/index.ts"]
+    }
+  },
+  "include": ["vitest.config.ts", "tests/**/*.ts"]
+}

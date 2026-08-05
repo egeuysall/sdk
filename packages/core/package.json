@@ -1,0 +1,30 @@
+{
+  "name": "@egeuysall/kern",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@egeuysall/kern-cache": "workspace:*",
+    "@egeuysall/kern-context": "workspace:*",
+    "@egeuysall/kern-protocol": "workspace:*",
+    "@egeuysall/kern-scheduler": "workspace:*",
+    "@egeuysall/kern-telemetry": "workspace:*",
+    "ajv": "^8.20.0"
+  }
+}

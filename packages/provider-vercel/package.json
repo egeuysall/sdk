@@ -1,0 +1,29 @@
+{
+  "name": "@egeuysall/kern-provider-vercel",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@egeuysall/kern-adapter-vercel-ai": "workspace:*",
+    "@egeuysall/kern": "workspace:*",
+    "@ai-sdk/anthropic": "^4.0.29",
+    "@ai-sdk/openai": "^4.0.29",
+    "ai": "^7.0.51"
+  }
+}
