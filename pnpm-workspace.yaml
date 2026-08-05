@@ -7,6 +7,9 @@ packages:
 allowBuilds:
   esbuild: true
 
+overrides:
+  esbuild: 0.28.1
+
 minimumReleaseAgeExclude:
   - '@ai-sdk/anthropic@4.0.29'
   - '@ai-sdk/gateway@4.0.40'
