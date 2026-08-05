@@ -1,6 +1,6 @@
 {
   "name": "navo-workspace",
-  "private": false,
+  "private": true,
   "type": "module",
   "version": "0.1.0",
   "description": "A framework-neutral runtime for faster, cheaper tool-using AI agents.",
