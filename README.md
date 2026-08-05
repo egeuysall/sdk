@@ -84,7 +84,7 @@ ceiling; they do not change the model or claim provider-side speed.
 ## SDK
 
 ```ts
-import { createMockProvider, createRuntime } from "@navo/navo";
+import { createMockProvider, createRuntime } from "@navo/core";
 
 const runtime = createRuntime({
   provider: createMockProvider(async () => ({ text: "done", toolCalls: [] })),

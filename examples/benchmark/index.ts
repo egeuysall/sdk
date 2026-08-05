@@ -11,7 +11,7 @@ import {
   createRuntime,
   type RuntimeMetrics,
   type RuntimeTool,
-} from "@navo/navo";
+} from "@navo/core";
 import { createVercelProvider } from "@navo/provider-vercel";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

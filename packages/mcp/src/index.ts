@@ -14,7 +14,7 @@ import {
   type ToolContext,
   type ToolSummary,
   validateToolInput,
-} from "@navo/navo";
+} from "@navo/core";
 import type { Telemetry } from "@navo/telemetry";
 import { z } from "zod";
 

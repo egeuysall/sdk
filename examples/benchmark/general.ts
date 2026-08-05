@@ -6,7 +6,7 @@ import {
   createRuntime,
   type RuntimeMetrics,
   type RuntimeTool,
-} from "@navo/navo";
+} from "@navo/core";
 
 type WorkloadKind = "independent" | "chain" | "write-barrier";
 

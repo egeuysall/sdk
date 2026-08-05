@@ -36,7 +36,7 @@ package versions must be advanced before the tag is pushed.
 Consumers can then install the SDK with:
 
 ```bash
-pnpm add @navo/navo @navo/provider-openai
+pnpm add @navo/core @navo/provider-openai
 ```
 
 ## Deploy Convex event storage

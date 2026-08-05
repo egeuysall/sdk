@@ -6,7 +6,7 @@
     "start": "node --env-file-if-exists=../../.env ../../node_modules/tsx/dist/cli.mjs index.ts"
   },
   "dependencies": {
-    "@navo/navo": "workspace:*",
+    "@navo/core": "workspace:*",
     "@navo/provider-vercel": "workspace:*"
   }
 }

@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@navo/cache": "workspace:*",
-    "@navo/navo": "workspace:*",
+    "@navo/core": "workspace:*",
     "@navo/mcp": "workspace:*",
     "@navo/provider-vercel": "workspace:*",
     "@navo/telemetry": "workspace:*"

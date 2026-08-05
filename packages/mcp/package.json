@@ -20,7 +20,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@navo/navo": "workspace:*",
+    "@navo/core": "workspace:*",
     "@navo/telemetry": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^4.0.0"

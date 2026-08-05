@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@navo/adapter-vercel-ai": "workspace:*",
-    "@navo/navo": "workspace:*",
+    "@navo/core": "workspace:*",
     "@ai-sdk/anthropic": "^4.0.29",
     "@ai-sdk/openai": "^4.0.29",
     "ai": "^7.0.51"

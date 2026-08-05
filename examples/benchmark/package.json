@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@navo/benchmark": "workspace:*",
-    "@navo/navo": "workspace:*",
+    "@navo/core": "workspace:*",
     "@navo/provider-vercel": "workspace:*"
   }
 }

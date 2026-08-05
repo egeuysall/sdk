@@ -8,7 +8,7 @@ export default defineConfig({
       "@navo/protocol": new URL("./packages/protocol/dist/index.js", import.meta.url).pathname,
       "@navo/scheduler": new URL("./packages/scheduler/dist/index.js", import.meta.url).pathname,
       "@navo/telemetry": new URL("./packages/telemetry/dist/index.js", import.meta.url).pathname,
-      "@navo/navo": new URL("./packages/core/dist/index.js", import.meta.url).pathname,
+      "@navo/core": new URL("./packages/core/dist/index.js", import.meta.url).pathname,
       "@navo/benchmark": new URL("./packages/benchmark/dist/index.js", import.meta.url).pathname,
       "@navo/mcp": new URL("./packages/mcp/dist/index.js", import.meta.url).pathname,
       "@navo/adapter-vercel-ai": new URL(

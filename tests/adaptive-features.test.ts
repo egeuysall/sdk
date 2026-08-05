@@ -12,7 +12,7 @@ import {
   InMemoryWorkflowMemory,
   type ProviderRequest,
   type RuntimeTool,
-} from "@navo/navo";
+} from "@navo/core";
 import { createRuntimeEvent } from "@navo/protocol";
 import { ConvexTelemetryExporter, MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
 import { describe, expect, it } from "vitest";

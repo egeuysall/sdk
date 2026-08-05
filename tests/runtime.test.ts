@@ -7,7 +7,7 @@ import {
   type ProviderRequest,
   type RuntimeTool,
   validateToolInput,
-} from "@navo/navo";
+} from "@navo/core";
 import { MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
 import { describe, expect, it } from "vitest";
 

@@ -4,7 +4,7 @@ import {
   createRuntime,
   type ProviderRequest,
   type RuntimeTool,
-} from "@navo/navo";
+} from "@navo/core";
 import { createVercelProvider } from "@navo/provider-vercel";
 import { MemoryTelemetryExporter, Telemetry } from "@navo/telemetry";
 

@@ -72,12 +72,12 @@ importers:
       '@navo/cache':
         specifier: workspace:*
         version: link:../../packages/cache
+      '@navo/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@navo/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
-      '@navo/navo':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@navo/provider-vercel':
         specifier: workspace:*
         version: link:../../packages/provider-vercel
@@ -90,7 +90,7 @@ importers:
       '@navo/benchmark':
         specifier: workspace:*
         version: link:../../packages/benchmark
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@navo/provider-vercel':
@@ -99,7 +99,7 @@ importers:
 
   examples/investigation-agent:
     dependencies:
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@navo/provider-vercel':
@@ -108,7 +108,7 @@ importers:
 
   examples/research-agent:
     dependencies:
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@navo/provider-vercel':
@@ -117,7 +117,7 @@ importers:
 
   packages/adapter-vercel-ai:
     dependencies:
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../core
       ai:
@@ -130,12 +130,12 @@ importers:
 
   packages/cli:
     dependencies:
+      '@navo/core':
+        specifier: workspace:*
+        version: link:../core
       '@navo/gateway':
         specifier: workspace:*
         version: link:../../services/gateway
-      '@navo/navo':
-        specifier: workspace:*
-        version: link:../core
       '@navo/protocol':
         specifier: workspace:*
         version: link:../protocol
@@ -168,7 +168,7 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.30.0
         version: 1.30.0(zod@4.4.3)
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../core
       '@navo/telemetry':
@@ -189,13 +189,13 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.115.0
         version: 0.115.0(zod@4.4.3)
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../core
 
   packages/provider-openai:
     dependencies:
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../core
       openai:
@@ -213,7 +213,7 @@ importers:
       '@navo/adapter-vercel-ai':
         specifier: workspace:*
         version: link:../adapter-vercel-ai
-      '@navo/navo':
+      '@navo/core':
         specifier: workspace:*
         version: link:../core
       ai:
@@ -233,12 +233,12 @@ importers:
 
   services/gateway:
     dependencies:
+      '@navo/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@navo/mcp':
         specifier: workspace:*
         version: link:../../packages/mcp
-      '@navo/navo':
-        specifier: workspace:*
-        version: link:../../packages/core
 
   services/trace-ingestion:
     dependencies:
