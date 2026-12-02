@@ -3,9 +3,8 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
-const { DatabaseSync } = createRequire(import.meta.url)(
-  "node:sqlite",
-) as typeof import("node:sqlite");
+const require = createRequire(import.meta.url);
+type Sqlite = typeof import("node:sqlite");
 
 export type CachePolicy =
   | { mode: "never" }
@@ -145,12 +144,14 @@ export class FileCacheAdapter implements CacheAdapter {
  * multi-process deployments.
  */
 export class SqliteCacheAdapter implements CacheAdapter {
-  private readonly database: InstanceType<typeof DatabaseSync>;
+  private readonly database: InstanceType<Sqlite["DatabaseSync"]>;
   private readonly maxEntries: number;
 
   constructor(file = ".aar-cache/cache.sqlite", maxEntries = 10_000) {
     mkdirSync(dirname(file), { recursive: true });
     this.maxEntries = Math.max(1, maxEntries);
+    // Loaded here, not at import time: some runtimes (Bun) do not have node:sqlite.
+    const { DatabaseSync } = require("node:sqlite") as Sqlite;
     this.database = new DatabaseSync(file);
     this.database.exec(
       "CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER, version TEXT)",
